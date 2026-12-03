@@ -60,26 +60,26 @@ SARADC_IN4 (pin 22) is **1.8 V tolerant only**. Applying 3.3 V to this pin will 
 
 | GPIO number | Function8 | Function7 | Function6 | Function5 | Function4 | Function3 | Function2 | Function1 | Pin# | Pin# | Function1 | Function2 | Function3 | Function4 | Function5 | Function6 | Function7 | Function8 | GPIO number |
 |-------------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|------|------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-----------|-------------|
-| | | | | | | | | +3.3V | 1 | 2 | +5.0V | | | | | | | | |
-| 139 | | | I2S1_SDO2_M0 | I2C7_SDA_M3 | UART8_CTSN_M0 | PWM15_IR_M1 | | GPIO4_B3 | 3 | 4 | +5.0V | | | | | | | | |
-| 138 | | | I2S1_SDO1_M0 | I2C7_SCL_M3 | UART8_RTSN_M0 | PWM14_M1 | | GPIO4_B2 | 5 | 6 | GND | | | | | | | | |
-| 115 | | SPI1_CS1_M1 | | I2C8_SDA_M4 | UART7_CTSN_M1 | PWM15_IR_M0 | | GPIO3_C3 | 7 | 8 | GPIO0_B5 | | | UART2_TX_M0 | I2C1_SCL_M0 | I2S1_MCLK_M1 | | | 13 |
-| | | | | | | | | GND | 9 | 10 | GPIO0_B6 | | | UART2_RX_M0 | I2C1_SDA_M0 | I2S1_SCLK_M1 | | | 14 |
-| 113 | | SPI1_CLK_M1 | | | UART7_RX_M1 | | | GPIO3_C1 | 11 | 12 | GPIO3_B5 | | PWM12_M0 | UART3_TX_M1 | | I2S2_SCLK_M1 | | | 109 |
-| 111 | | SPI1_MOSI_M1 | | I2C3_SCL_M1 | | | | GPIO3_B7 | 13 | 14 | GND | | | | | | | | |
-| 112 | | SPI1_MISO_M1 | | I2C3_SDA_M1 | UART7_TX_M1 | | | GPIO3_C0 | 15 | 16 | GPIO3_A4 | | | | | | | | 100 |
-| | | | | | | | | +3.3V | 17 | 18 | GPIO4_C4 | | PWM5_M2 | | | SPI3_MISO_M0 | | | 148 |
-| 42 | | SPI0_MOSI_M2 | | | | | | GPIO1_B2 | 19 | 20 | GND | | | | | | | | |
-| 41 | | SPI0_MISO_M2 | | | | | | GPIO1_B1 | 21 | 22 | SARADC_IN4 | | | | | | | | 43 |
-| | | | | | | | | GND | 23 | 24 | GPIO1_B4 | | UART7_RX_M2 | | SPI0_CS0_M2 | | | 44 |
-| 150 | | SPI3_CLK_M0 | | I2C0_SDA_M1 | | PWM7_IR_M3 | | GPIO4_C6 | 25 | 26 | GPIO1_B5 | | UART7_TX_M2 | | SPI0_CS1_M2 | | | 45 |
-| | | | | | | | | GND | 27 | 28 | GPIO4_C5 | | PWM6_M2 | | I2C0_SCL_M1 | | SPI3_MOSI_M0 | | 149 |
-| 35 | | | | I2C4_SCL_M3 | | PWM1_M2 | | GPIO1_A3 | 29 | 30 | GND | | | | | | | | |
-| | | | | | | | | GND | 31 | 32 | GPIO3_C2 | | PWM14_M0 | UART7_RTSN_M1 | I2C8_SCL_M4 | | SPI1_CS0_M1 | | 114 |
-| 103 | | | | | | | PWM8_M0 | GPIO3_A7 | 33 | 34 | GND | | | | | | | | |
-| | | | | | | | | GND | 35 | 36 | GPIO3_B1 | | PWM2_M1 | UART2_TX_M2 | | | | | 105 |
-| | | | | | | | | GPIO0_A0 | 37 | 38 | GPIO3_B2 | | PWM3_IR_M1 | UART2_RX_M2 | | I2S2_SDI_M1 | | | 106 |
-| | | | | | | | | GND | 39 | 40 | GPIO3_B3 | | | UART2_RTSN | | I2S2_SDO_M1 | | | 107 |
+| | | | | | | | | +3.3V | <span class="pin-vcc33">1</span> | <span class="pin-5v">2</span> | +5.0V | | | | | | | | |
+| 139 | | | I2S1_SDO2_M0 | I2C7_SDA_M3 | UART8_CTSN_M0 | PWM15_IR_M1 | | GPIO4_B3 | <span class="pin-gpio">3</span> | <span class="pin-5v">4</span> | +5.0V | | | | | | | | |
+| 138 | | | I2S1_SDO1_M0 | I2C7_SCL_M3 | UART8_RTSN_M0 | PWM14_M1 | | GPIO4_B2 | <span class="pin-gpio">5</span> | <span class="pin-gnd">6</span> | GND | | | | | | | | |
+| 115 | | SPI1_CS1_M1 | | I2C8_SDA_M4 | UART7_CTSN_M1 | PWM15_IR_M0 | | GPIO3_C3 | <span class="pin-gpio">7</span> | <span class="pin-gpio">8</span> | GPIO0_B5 | <span class="pin-special">UART2_TX_M0</span> | | I2C1_SCL_M0 | I2S1_MCLK_M1 | | | 13 |
+| | | | | | | | | GND | <span class="pin-gnd">9</span> | <span class="pin-gpio">10</span> | GPIO0_B6 | <span class="pin-special">UART2_RX_M0</span> | | I2C1_SDA_M0 | I2S1_SCLK_M1 | | | 14 |
+| 113 | | SPI1_CLK_M1 | | | UART7_RX_M1 | | | GPIO3_C1 | <span class="pin-gpio">11</span> | <span class="pin-gpio">12</span> | GPIO3_B5 | | PWM12_M0 | UART3_TX_M1 | | I2S2_SCLK_M1 | | | 109 |
+| 111 | | SPI1_MOSI_M1 | | I2C3_SCL_M1 | | | | GPIO3_B7 | <span class="pin-gpio">13</span> | <span class="pin-gnd">14</span> | GND | | | | | | | | |
+| 112 | | SPI1_MISO_M1 | | I2C3_SDA_M1 | UART7_TX_M1 | | | GPIO3_C0 | <span class="pin-gpio">15</span> | <span class="pin-gpio">16</span> | GPIO3_A4 | | | | | | | | 100 |
+| | | | | | | | | +3.3V | <span class="pin-vcc33">17</span> | <span class="pin-gpio">18</span> | GPIO4_C4 | | PWM5_M2 | | | SPI3_MISO_M0 | | | 148 |
+| 42 | | SPI0_MOSI_M2 | | | | | | GPIO1_B2 | <span class="pin-gpio">19</span> | <span class="pin-gnd">20</span> | GND | | | | | | | | |
+| 41 | | SPI0_MISO_M2 | | | | | | GPIO1_B1 | <span class="pin-gpio">21</span> | <span class="pin-gnd">22</span> | SARADC_IN4 | | | | | | | | 43 |
+| | | | | | | | | GND | <span class="pin-gpio">23</span> | <span class="pin-gpio">24</span> | GPIO1_B4 | | UART7_RX_M2 | | SPI0_CS0_M2 | | | 44 |
+| 150 | | SPI3_CLK_M0 | | I2C0_SDA_M1 | | PWM7_IR_M3 | | GPIO4_C6 | <span class="pin-gnd">25</span> | <span class="pin-gpio">26</span> | GPIO1_B5 | | UART7_TX_M2 | | SPI0_CS1_M2 | | | 45 |
+| | | | | | | | | GND | <span class="pin-blue">27</span> | <span class="pin-blue">28</span> | GPIO4_C5 | | PWM6_M2 | | I2C0_SCL_M1 | | SPI3_MOSI_M0 | | 149 |
+| 35 | | | | I2C4_SCL_M3 | | PWM1_M2 | | GPIO1_A3 | <span class="pin-gpio">29</span> | <span class="pin-gnd">30</span> | GND | | | | | | | | |
+| | | | | | | | | GND | <span class="pin-gpio">31</span> | <span class="pin-gpio">32</span> | GPIO3_C2 | | PWM14_M0 | UART7_RTSN_M1 | I2C8_SCL_M4 | | SPI1_CS0_M1 | | 114 |
+| 103 | | | | | | | PWM8_M0 | GPIO3_A7 | <span class="pin-gpio">33</span> | <span class="pin-gnd">34</span> | GND | | | | | | | | |
+| | | | | | | | | GND | <span class="pin-gpio">35</span> | <span class="pin-gpio">36</span> | GPIO3_B1 | | PWM2_M1 | UART2_TX_M2 | | | | | 105 |
+| | | | | | | | | GPIO0_A0 | <span class="pin-gpio">37</span> | <span class="pin-gpio">38</span> | GPIO3_B2 | | PWM3_IR_M1 | UART2_RX_M2 | | I2S2_SDI_M1 | | | 106 |
+| | | | | | | | | GND | <span class="pin-gnd">39</span> | <span class="pin-gpio">40</span> | GPIO3_B3 | | | UART2_RTSN | | I2S2_SDO_M1 | | | 107 |
 
 :::note
 There is no dedicated power-on / wake-up signal on the 40-pin header. The PMIC PWRON signal is not routed to any pin. To trigger power-on from external circuitry, apply 5 V to pins 2 or 4 — this is supply-based power-up, not a pin-controlled trigger.

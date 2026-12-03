@@ -77,3 +77,35 @@ ul:has(> li > a[href$="/blog/welcome"]) > li:has(> a[href$="/blog/welcome"]) {
 [data-theme='dark'] .hero--primary .hero__subtitle {
   color: #ffffff;
 }
+
+/* GPIO Pinout color badges */
+.pin-vcc33  { display:inline-block; padding:2px 6px; border-radius:3px; font-weight:bold; background:#ffff00; color:#000; }
+.pin-5v     { display:inline-block; padding:2px 6px; border-radius:3px; font-weight:bold; background:#ff0000; color:#000; }
+.pin-gpio   { display:inline-block; padding:2px 6px; border-radius:3px; font-weight:bold; background:#008000; color:#fff; }
+.pin-gnd    { display:inline-block; padding:2px 6px; border-radius:3px; font-weight:bold; background:#000;   color:#fff; }
+.pin-blue   { display:inline-block; padding:2px 6px; border-radius:3px; font-weight:bold; background:#0000ff; color:#fff; }
+.pin-special{ display:inline-block; padding:2px 6px; border-radius:3px; font-weight:bold; background:#ffa500; color:#000; }
+
+/* Legend dots */
+.dot-vcc33  { display:inline-block; width:12px; height:12px; border-radius:50%; background:#ffff00; border:1px solid #999; vertical-align:middle; margin-right:4px; }
+.dot-5v     { display:inline-block; width:12px; height:12px; border-radius:50%; background:#ff0000; border:1px solid #999; vertical-align:middle; margin-right:4px; }
+.dot-gpio   { display:inline-block; width:12px; height:12px; border-radius:50%; background:#008000; border:1px solid #999; vertical-align:middle; margin-right:4px; }
+.dot-gnd    { display:inline-block; width:12px; height:12px; border-radius:50%; background:#000;    border:1px solid #999; vertical-align:middle; margin-right:4px; }
+.dot-blue   { display:inline-block; width:12px; height:12px; border-radius:50%; background:#0000ff; border:1px solid #999; vertical-align:middle; margin-right:4px; }
+.dot-special{ display:inline-block; width:12px; height:12px; border-radius:50%; background:#ffa500; border:1px solid #999; vertical-align:middle; margin-right:4px; }
+
+/* GPIO legend container */
+.gpio-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: #f6f6f7;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+.gpio-legend span {
+  display: inline-flex;
+  align-items: center;
+}

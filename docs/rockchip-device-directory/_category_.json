@@ -1,0 +1,8 @@
+{
+  "label": "Rockchip Device Directory",
+  "position": 3,
+  "link": {
+    "type": "generated-index",
+    "description": "Line-by-line study of the Rockchip BSP device directory \u2014 from lunch-time registration through the BoardConfig and device.mk inheritance chains."
+  }
+}
