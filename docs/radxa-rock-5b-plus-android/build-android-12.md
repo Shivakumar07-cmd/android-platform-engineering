@@ -16,7 +16,7 @@ This is how I built Android 12 for the ROCK 5B+ (RK3588) from the Radxa source t
 | Target | `RadxaRock5BGen2-userdebug` |
 | Kernel | `kernel-5.10`, `rk3588-rock-5b-gen2_defconfig` |
 | Build script | `./build.sh -UACKup` |
-| Board configuration | NVMe boot and root access enabled in `device/rockchip/rk3588` (Step 4) |
+| Board configuration | NVMe boot and root access enabled in the `RadxaRock5BGen2` target config (Step 4) |
 | Build machine | Ubuntu 24.04, 9 CPU cores, 32 GB RAM, 100 to 200 GB of free disk |
 
 The build is made of several parts:
@@ -70,23 +70,16 @@ lunch RadxaRock5BGen2-userdebug
 
 ## Step 4: Enable NVMe boot and root access
 
-By default, the device configuration boots from the board's MMC controllers. To boot Android from an NVMe SSD, I changed the board configuration in the `device/rockchip/rk3588` repository and committed it there as a patch ("Support NVME boot on RadxaRock5BGen2"). Do this **before** the full build.
+By default, the device configuration boots from the board's MMC controllers. To boot Android from an NVMe SSD, I enabled NVMe boot and root permissions in the `RadxaRock5BGen2` target configuration and pointed the top-level `rk3588` configuration at the `kernel-5.10` source. I only build the `RadxaRock5BGen2` target, so the NVMe boot and root permission flags belong in that target's subfolder rather than the generic `rk3588` folder. I committed it in the `device/rockchip/rk3588` repository as a patch ("Support NVME boot on RadxaRock5BGen2"). Do this **before** the full build.
 
 ### `device/rockchip/rk3588/BoardConfig.mk`
 
 ```diff
  PRODUCT_KERNEL_VERSION := 5.10
 +TARGET_KERNEL_SOURCE := kernel-5.10
- 
- ...
- #spi+nvme boot
--BOARD_USES_SPI_NVME_BOOT := false
-+BOARD_USES_SPI_NVME_BOOT := true
- 
- # root permissions
--BOARD_USES_ROOT_PERMISSION ?= false
-+BOARD_USES_ROOT_PERMISSION ?= true
 ```
+
+That is the only change in this file. The `BOARD_USES_SPI_NVME_BOOT` and `BOARD_USES_ROOT_PERMISSION` lines here stay at their `false` defaults — since I only build the `RadxaRock5BGen2` target, those flags are set in the target's subfolder instead of in the shared `rk3588` configuration.
 
 ### `device/rockchip/rk3588/RadxaRock5BGen2/BoardConfig.mk`
 
@@ -94,6 +87,7 @@ By default, the device configuration boots from the board's MMC controllers. To 
  #spi+nvme boot
 -BOARD_USES_SPI_NVME_BOOT := false
 +BOARD_USES_SPI_NVME_BOOT := true
++BOARD_USES_ROOT_PERMISSION := true
  
  ...
  PRODUCT_KERNEL_DTS := rk3588-rock-5b-gen2
@@ -109,7 +103,7 @@ By default, the device configuration boots from the board's MMC controllers. To 
 | Setting | Purpose |
 |---|---|
 | `BOARD_USES_SPI_NVME_BOOT := true` | Switches the build to NVMe boot. When it is `false`, the boot device is the MMC controllers (`fe2c0000.mmc`, `fe2e0000.mmc`). |
-| `BOARD_USES_ROOT_PERMISSION ?= true` | Enables root access. Use this for development builds only. |
+| `BOARD_USES_ROOT_PERMISSION := true` | Enables root access in the target configuration. Use this for development builds only. |
 | `TARGET_KERNEL_SOURCE := kernel-5.10` | Points the build at the `kernel-5.10` source directory. |
 | `BOARD_KERNEL_DTB`, `BOARD_PREBUILT_DTBIMAGE_DIR` | Take the board's device tree binary from the kernel build output. |
 | `BOARD_PREBUILT_DTBOIMAGE`, `BOARD_BUILD_DTBO_IMAGE := false` | No separate DTBO image is built. |
